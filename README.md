@@ -163,7 +163,7 @@ Without Linux/WSL installed locally, you can generate valid Epson print streams 
 
 **BENABDALLAH Mohammed Ibrahim**
 
-Double-Degree Engineering & Master's Student in Automation — *Higher School of Applied Sciences of Tlemcen (ESSAT Tlemcen)*
+Double-Degree Engineering & Master in Automation — *Higher School of Applied Sciences of Tlemcen (ESSAT Tlemcen)*
 
 🌐 Portfolio: [https://mohammedibra225-stack.github.io/BIM/](https://mohammedibra225-stack.github.io/BIM/)
 
