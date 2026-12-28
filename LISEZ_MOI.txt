@@ -1,0 +1,60 @@
+HOME PRINT - ESP32-S3 + LittleFS
+
+1) Ouvrir HOMEPRINT_ESP32.ino dans Arduino IDE.
+2) Remplacer TON_MOT_DE_PASSE_WIFI par le mot de passe Wi-Fi (ne pas le partager).
+3) Installer l'outil LittleFS Data Upload compatible Arduino IDE 2.x.
+4) Placer le contenu du dossier data/ dans l'espace LittleFS avec l'outil d'upload.
+5) Téléverser ensuite HOMEPRINT_ESP32.ino sur l'ESP32-S3.
+6) Ouvrir dans le navigateur l'adresse IP affichée dans le Moniteur série.
+
+IMPORTANT :
+- Le dossier data/ contient le site web.
+- Ne pas téléverser le dossier .git : il a été exclu.
+- Les polices Google et Lucide sont chargées depuis des CDN externes : elles
+  nécessitent un accès Internet. Le site lui-même est hébergé sur l'ESP32.
+- Faire une copie du programme actuel avant de remplacer le sketch.
+
+CONVERSION DES FICHIERS :
+- Les fichiers .prn/.raw/.bin sont envoyés directement à POST /api/print.
+- Les fichiers .prn/.raw/.bin importés sont conservés sans transformation.
+- Les fichiers PDF, images, texte et bureautique sont convertis automatiquement
+  par le worker avec le pilote Epson ESC/P-R et le profil Stylus SX230, puis le
+  navigateur envoie le résultat à POST /api/print sur l'ESP32.
+- Pour les fichiers convertis, HOME PRINT propose l'orientation automatique,
+  portrait ou paysage, ainsi que couleur ou monochrome. Ces choix sont transmis
+  au pilote SX230; l'orientation automatique conserve celle du document (et
+  choisit selon les dimensions de l'image pour une image seule).
+- Les réglages ne modifient pas un flux natif .prn/.raw/.bin. Le PPD SX230
+  utilisé n'expose pas de réglage fiable d'économie d'encre ni de recto-verso;
+  ces options ne sont donc pas proposées.
+- Pour Render : connecter ce dépôt au tableau de bord Render en utilisant
+  render.yaml. Le conteneur réservé à Render installe le filtre Debian
+  printer-driver-escpr, LibreOffice et le PPD Stylus SX230. Le worker déployé
+  est https://homeprint-sx230-worker.onrender.com et le plan Render est réglé
+  sur Free. Ce plan peut arrêter le service après une période d'inactivité;
+  le premier appel suivant peut prendre 50 secondes ou plus.
+- Après téléversement de LittleFS, le site utilise cette URL par défaut. La
+  modifier au besoin dans « Worker de conversion (Render) », sur la page
+  d'impression. Configurer CORS_ALLOWED_ORIGINS si le site est servi d'une
+  autre origine que http://192.168.1.15.
+- Render ne peut pas contacter l'adresse privée de l'ESP32. Le navigateur reste
+  le relais du flux : document vers Render, PRN Epson depuis Render, puis POST
+  local vers l'ESP32. Le navigateur et l'ESP32 doivent donc être sur le même
+  réseau local au moment de l'envoi.
+- En local Windows, le worker reste en mode bypass, sans Linux, WSL, Docker ou
+  pilote Epson dans le conteneur. Pour créer un .prn, choisir « EPSON SX235
+  Series », imprimer vers FILE:, puis importer le fichier produit dans HOME
+  PRINT. L'URL du worker local est http://localhost:8000.
+- GET /health indique si le filtre ESC/P-R et la conversion bureautique sont
+  disponibles. Sans filtre actif, les formats non bruts reçoivent HTTP 501 avec
+  une procédure de contournement; aucun faux flux Epson n'est produit.
+- Le profil de pilote annonce la compatibilité Stylus SX230, mais l'impression
+  physique doit être validée sur l'imprimante, avec le papier et les options
+  réels. Ce service ne peut pas garantir le résultat matériel sans essai.
+- Vérifier un fichier issu de FILE: depuis le dossier HOMEPRINT_ESP32 :
+  py worker\inspect_prn.py "C:\Users\moham\Downloads\TD1.prn"
+- Le Dockerfile worker/Dockerfile est uniquement utilisé pour le service Render;
+  il ne modifie pas le worker Windows local.
+- Après une modification de data/, téléverser le contenu de data/ avec l'outil
+  LittleFS Data Upload d'Arduino IDE. Après une modification de worker/worker.py,
+  mettre à jour le dépôt GitHub relié à Render et attendre la fin du déploiement.

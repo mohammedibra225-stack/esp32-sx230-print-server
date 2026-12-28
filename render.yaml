@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: homeprint-sx230-worker
+    runtime: docker
+    plan: free
+    dockerfilePath: ./worker/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
