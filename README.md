@@ -1,4 +1,3 @@
-```markdown
 # 🖨️ ESP32-S3 USB Host Print Server (Epson Stylus SX230)
 
 [![ESP32-S3](https://img.shields.io/badge/Hardware-ESP32--S3%20(16MB%2F8MB)-blue?logo=espressif)](https://www.espressif.com/)
@@ -166,7 +165,3 @@ Without Linux/WSL installed locally, you can generate valid Epson print streams 
 Double-Degree Engineering & Master in Automation — *Higher School of Applied Sciences of Tlemcen (ESSAT Tlemcen)*
 
 🌐 Portfolio: [https://mohammedibra225-stack.github.io/BIM/](https://mohammedibra225-stack.github.io/BIM/)
-
-```
-
-```
