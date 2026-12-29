@@ -5,8 +5,8 @@
 #include "usb_probe.h"
 
 // ================ WIFI ================
-const char* ssid = "fh_562010";
-const char* password = "realmadrid";
+const char* ssid = "wifi_name";
+const char* password = "wifi_password";
 
 unsigned long lastWifiRetry = 0;
 const unsigned long WIFI_RETRY_INTERVAL_MS = 12000;
